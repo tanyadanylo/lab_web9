@@ -1,26 +1,60 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styles from './ProductDetailPage.module.css'; 
+
 import Button from '../components/Button'; 
 import Select from '../components/Select';
+import Loader from '../components/Loader'; 
 
-function ProductDetailPage({ products }) { 
+import { getProductById } from '../api/productsApi'; 
+import { getImageUrl } from '../utils/imageHelper'; 
+
+function ProductDetailPage() { 
   const { id } = useParams(); 
   const navigate = useNavigate();
 
-  const product = products.find(p => p.id.toString() === id);
+  const [product, setProduct] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  if (!product) {
-    return <div>Product not found!</div>;
+  useEffect(() => {
+    const fetchProduct = async () => {
+        setIsLoading(true);
+        try {
+            const data = await getProductById(id);
+            setProduct(data);
+        } catch (err) {
+            setError('Product not found or server error');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    fetchProduct();
+  }, [id]);
+
+  if (isLoading) {
+    return (
+        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '50px' }}>
+            <Loader />
+        </div>
+    );
   }
+
+  if (error || !product) {
+    return <div className={styles.error}>Product not found!</div>;
+  }
+
   const volumeOptions = [
     { value: product.volume, label: product.volume }
   ];
 
+  const imageSource = getImageUrl(product.imageUrl);
+
   return (
     <div className={styles.detailPage}>
       <div className={styles.imageContainer}>
-        <img src={product.imageUrl} alt={product.title} />
+        <img src={imageSource} alt={product.title} />
       </div>
 
       <div className={styles.infoContainer}>

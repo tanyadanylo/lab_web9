@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import styles from './CatalogItemCard.module.css';
 import cartIcon from '../assets/cartIcon.png';
 import Button from './Button'; 
+import { getImageUrl } from '../utils/imageHelper'; 
 
 function CatalogItemCard({ 
   title, 
@@ -10,12 +11,14 @@ function CatalogItemCard({
   type,
   volume,
   price, 
-  imageUrl,
+  imageUrl, 
   id,
   madeIn, 
   sex 
 }) {
   
+  const imageSource = getImageUrl(imageUrl);
+
   return (
     <div className={styles.card}>
       
@@ -25,7 +28,7 @@ function CatalogItemCard({
 
       <div className={styles.cardImageContainer}>
         <img 
-          src={imageUrl} 
+          src={imageSource} 
           alt={title} 
           className={styles.cardActualImage} 
         />
@@ -39,10 +42,10 @@ function CatalogItemCard({
       </div>
 
       <Link to={`/product/${id}`} className={styles.linkWrapper}>
-        <Button>
-          View more
-        </Button>
-      </Link>
+        <Button>
+          View more
+        </Button>
+      </Link>
     </div>
   );
 }

@@ -3,6 +3,7 @@
     background-color: #ffffff;
     font-weight: 500;
     position: relative;
+    width: 100%; 
 }
 
 .filterSection::after {
@@ -15,10 +16,17 @@
     right: 40px;
 }
 
+.filterContent {
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-end; 
+    width: 100%;
+}
+
 .filterBar {
     display: flex; 
-    align-items: center; 
-    gap:25px; 
+    align-items: flex-end; 
+    gap: 25px; 
 }
 
 .filterBar select {
@@ -27,8 +35,21 @@
     border: 1px solid #110455;
     border-radius: 8px;
     background-color: #f9f9f9;
-    height: 20px;
+    height: 40px; 
     color: #393939;
     cursor: pointer;
     font-weight: 500;
+    min-width: 120px;
+}
+
+.buttonGroup {
+    display: flex;
+    align-items: flex-end; 
+    gap: 15px; 
+}
+
+.applyButton {
+    display: flex;
+    align-items: center; 
+    justify-content: center;
 }
