@@ -45,7 +45,7 @@ function HeaderFilter({
                 
                 <div className={styles.filterBar}>
                     <Select 
-                      label="Sex" 
+                      label="Genders" 
                       name="filter-sex" 
                       options={sexOptions}
                       value={selectedSex} 

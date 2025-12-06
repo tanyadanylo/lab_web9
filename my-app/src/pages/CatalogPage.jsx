@@ -65,7 +65,7 @@ function CatalogPage({ searchTerm }) {
     if (error) {
         return (
             <div className={styles.errorContainer}>
-                <h1>Помилка завантаження 🛑</h1>
+                <h1>Помилка завантаження </h1>
                 <p>{error}</p>
             </div>
         );

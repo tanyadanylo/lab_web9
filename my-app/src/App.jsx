@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import CartPage from './pages/CartPage';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,6 +29,10 @@ function App() {
           <Route 
             path="/product/:id" 
             element={ <ProductDetailPage /> } 
+          />
+          <Route 
+          path="/cart" 
+          element={<CartPage />} 
           />
         </Routes>
       </main>

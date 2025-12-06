@@ -9,6 +9,9 @@ import Loader from '../components/Loader';
 import { getProductById } from '../api/productsApi'; 
 import { getImageUrl } from '../utils/imageHelper'; 
 
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/actions';
+
 function ProductDetailPage() { 
   const { id } = useParams(); 
   const navigate = useNavigate();
@@ -32,6 +35,14 @@ function ProductDetailPage() {
 
     fetchProduct();
   }, [id]);
+
+  const dispatch = useDispatch();
+
+  const handleAddToCart = () => {
+    if (product) {
+      dispatch(addToCart(product));
+    }
+  };
 
   if (isLoading) {
     return (
@@ -87,7 +98,7 @@ function ProductDetailPage() {
           >
             Go Back
           </Button>          
-          <Button className={styles.addButton}>
+          <Button className={styles.addButton} onClick={handleAddToCart}>
             Add to cart
           </Button>
         </div>
