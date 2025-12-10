@@ -46,7 +46,10 @@ function CartPage() {
                 Back to Catalog
               </Button>
               
-              <Button className={styles.continueButton}>
+              <Button 
+                className={styles.continueButton}
+                onClick={() => navigate('/checkout')}
+              >
                 Continue
               </Button>
             </div>
