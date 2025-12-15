@@ -10,6 +10,9 @@ import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import SuccessPage from './pages/SuccessPage';
+import LoginPage from './pages/LoginPage';
+import SignUpPage from './pages/SignUpPage';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -21,29 +24,66 @@ function App() {
       
       <main>
         <Routes>
-          <Route path="/" element={ <HomePage /> } />
+          <Route 
+            path="/login" 
+            element={<LoginPage />} 
+          />
+          <Route 
+            path="/signup" 
+            element={<SignUpPage />} 
+          />
+
+          <Route path="/" element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          } />
           
           <Route 
             path="/catalog" 
-            element={ <CatalogPage searchTerm={searchTerm} /> } 
+            element={
+              <ProtectedRoute>
+                <CatalogPage searchTerm={searchTerm} />
+              </ProtectedRoute>
+            } 
           />
           
           <Route 
             path="/product/:id" 
-            element={ <ProductDetailPage /> } 
+            element={
+              <ProtectedRoute>
+                <ProductDetailPage />
+              </ProtectedRoute>
+            } 
           />
+          
           <Route 
-          path="/cart" 
-          element={<CartPage />} 
+            path="/cart" 
+            element={
+              <ProtectedRoute>
+                <CartPage />
+              </ProtectedRoute>
+            } 
           />
+          
           <Route 
             path="/checkout" 
-            element={<CheckoutPage />} 
+            element={
+              <ProtectedRoute>
+                <CheckoutPage />
+              </ProtectedRoute>
+            } 
           />
+          
           <Route 
             path="/success" 
-            element={<SuccessPage />} 
+            element={
+              <ProtectedRoute>
+                <SuccessPage />
+              </ProtectedRoute>
+            } 
           />
+
         </Routes>
       </main>
       <Footer/>
